@@ -2,7 +2,7 @@
 
 Simulation code and per-iteration results for the article
 **"Slack-Weight Hybrid Scheduling for Dynamically Arriving Student Assignments"**
-(currently under review at EMACS — *Economics and Management Accounting* journal,
+(currently under review at EMACS — *Engineering, Mathematics and Computer Science* journal,
 Bina Nusantara University). No DOI is available yet; this repository will be
 updated with the citation once the article is published.
 
