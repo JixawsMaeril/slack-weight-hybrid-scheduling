@@ -1,0 +1,1898 @@
+{
+  "meta": {
+    "tujuan": "simulasi tambahan sensitivitas naskah TEKNOSI; naskah tidak diubah",
+    "workload": "holdout sama persis: 18 sel, 500 workload/sel, seed 10000000+i, CRN",
+    "k_hybrid": 0.75,
+    "kisi_k": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      6.0,
+      8.0
+    ],
+    "bootstrap": {
+      "resample": 2000,
+      "seed": 20261224,
+      "jenis": "cluster bootstrap per seed untuk ringkasan lintas-sel; resample workload untuk per sel"
+    },
+    "verifikasi_replikasi_max_abs_diff_vs_hasil_per_iterasi_csv": 7.105427357601002e-15,
+    "definisi": {
+      "CR": "(d-t)/phat dipilih terkecil, tie-break tenggat/release/id",
+      "oracle_k": "k terbaik per sel dari kisi yang sama, dipilih pada holdout sel itu sendiri (tidak realistis)",
+      "slack_awal": "d - r - phat dalam jam fokus",
+      "lead_time": "tenggat - release terealisasi dalam hari kalender (setelah cap hari 111)",
+      "kapasitas_sensitivitas": "r dan d diskalakan 0,8/1,2 (pemetaan kalender linear), durasi tetap",
+      "capped": "sum(w*min(T,24 jam fokus))/sum(w) pada jadwal baseline"
+    },
+    "lingkungan": {
+      "python": "3.12.3",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "pandas": "2.1.4"
+    },
+    "waktu_jalan_detik": 32.160367488861084
+  },
+  "poin1_cr_dan_oracle_k": {
+    "cr_pooled_18_sel": {
+      "rerata_hybrid": 1.3342604675924605,
+      "rerata_pembanding": 3.200055205647207,
+      "rerata_selisih_hybrid_minus_pembanding": -1.8657947380547464,
+      "bootstrap_ci95_selisih": [
+        -2.0071844469588047,
+        -1.7341846140942834
+      ],
+      "persen_perbaikan": 58.305079698692,
+      "bootstrap_ci95_persen_perbaikan": [
+        57.435890357058284,
+        59.137517800703144
+      ],
+      "wilcoxon_statistik": 77882.0,
+      "wilcoxon_p": 0.0,
+      "n_pasangan": 9000,
+      "proporsi_workload_hybrid_lebih_baik": 0.8798888888888889,
+      "proporsi_workload_seri": 0.10155555555555555
+    },
+    "cr_per_sel": {
+      "rendah-negatif-u0": {
+        "rerata_hybrid": 0.6722982016967375,
+        "rerata_pembanding": 0.9273278572221474,
+        "rerata_selisih_hybrid_minus_pembanding": -0.25502965552540996,
+        "bootstrap_ci95_selisih": [
+          -0.2967849663572581,
+          -0.2155539013243451
+        ],
+        "persen_perbaikan": 27.501563070623465,
+        "bootstrap_ci95_persen_perbaikan": [
+          24.407966417123223,
+          30.608256491723072
+        ],
+        "wilcoxon_statistik": 767.0,
+        "wilcoxon_p": 1.1057643756354642e-52,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.634,
+        "proporsi_workload_seri": 0.342
+      },
+      "rendah-negatif-u30": {
+        "rerata_hybrid": 0.6794115746399132,
+        "rerata_pembanding": 0.938967218449702,
+        "rerata_selisih_hybrid_minus_pembanding": -0.25955564380978885,
+        "bootstrap_ci95_selisih": [
+          -0.30045682681256614,
+          -0.22033675458738888
+        ],
+        "persen_perbaikan": 27.642673642891673,
+        "bootstrap_ci95_persen_perbaikan": [
+          24.701160282732264,
+          30.311937989904102
+        ],
+        "wilcoxon_statistik": 937.0,
+        "wilcoxon_p": 1.0022477030473347e-52,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.634,
+        "proporsi_workload_seri": 0.334
+      },
+      "rendah-nol-u0": {
+        "rerata_hybrid": 0.37422973947702826,
+        "rerata_pembanding": 0.6739496605706973,
+        "rerata_selisih_hybrid_minus_pembanding": -0.29971992109366896,
+        "bootstrap_ci95_selisih": [
+          -0.3477843687986472,
+          -0.2547916772336792
+        ],
+        "persen_perbaikan": 44.47215254027543,
+        "bootstrap_ci95_persen_perbaikan": [
+          41.08287800333096,
+          47.75765913941887
+        ],
+        "wilcoxon_statistik": 956.0,
+        "wilcoxon_p": 1.1095129767045361e-57,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.678,
+        "proporsi_workload_seri": 0.276
+      },
+      "rendah-nol-u30": {
+        "rerata_hybrid": 0.3842496893223648,
+        "rerata_pembanding": 0.6816347237336613,
+        "rerata_selisih_hybrid_minus_pembanding": -0.2973850344112966,
+        "bootstrap_ci95_selisih": [
+          -0.34395347215689803,
+          -0.2553595738803996
+        ],
+        "persen_perbaikan": 43.62821083737739,
+        "bootstrap_ci95_persen_perbaikan": [
+          40.41790036179625,
+          46.726215516682394
+        ],
+        "wilcoxon_statistik": 1077.0,
+        "wilcoxon_p": 3.3355734237762607e-60,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.712,
+        "proporsi_workload_seri": 0.242
+      },
+      "rendah-positif-u0": {
+        "rerata_hybrid": 0.30910561262050446,
+        "rerata_pembanding": 0.5250078502701103,
+        "rerata_selisih_hybrid_minus_pembanding": -0.2159022376496058,
+        "bootstrap_ci95_selisih": [
+          -0.25103833350578714,
+          -0.18324811144397232
+        ],
+        "persen_perbaikan": 41.1236208255794,
+        "bootstrap_ci95_persen_perbaikan": [
+          38.18123091432374,
+          43.911153645467124
+        ],
+        "wilcoxon_statistik": 995.0,
+        "wilcoxon_p": 2.8492192171673845e-59,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.712,
+        "proporsi_workload_seri": 0.256
+      },
+      "rendah-positif-u30": {
+        "rerata_hybrid": 0.31886640813828454,
+        "rerata_pembanding": 0.5326918825833556,
+        "rerata_selisih_hybrid_minus_pembanding": -0.21382547444507108,
+        "bootstrap_ci95_selisih": [
+          -0.24842215759784123,
+          -0.17952181833753342
+        ],
+        "persen_perbaikan": 40.14055431220348,
+        "bootstrap_ci95_persen_perbaikan": [
+          37.12883420615904,
+          42.88429860321827
+        ],
+        "wilcoxon_statistik": 2247.0,
+        "wilcoxon_p": 2.3577034072044287e-58,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.716,
+        "proporsi_workload_seri": 0.22
+      },
+      "menengah-negatif-u0": {
+        "rerata_hybrid": 1.1427341072028399,
+        "rerata_pembanding": 1.9570135572365392,
+        "rerata_selisih_hybrid_minus_pembanding": -0.8142794500336996,
+        "bootstrap_ci95_selisih": [
+          -0.8996073946603701,
+          -0.7345700217006478
+        ],
+        "persen_perbaikan": 41.608268221888444,
+        "bootstrap_ci95_persen_perbaikan": [
+          39.85183981209125,
+          43.31599050683871
+        ],
+        "wilcoxon_statistik": 263.0,
+        "wilcoxon_p": 8.254706824652158e-80,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.948,
+        "proporsi_workload_seri": 0.038
+      },
+      "menengah-negatif-u30": {
+        "rerata_hybrid": 1.160574429496774,
+        "rerata_pembanding": 1.982705164585437,
+        "rerata_selisih_hybrid_minus_pembanding": -0.8221307350886632,
+        "bootstrap_ci95_selisih": [
+          -0.9045670241278405,
+          -0.7446080022185703
+        ],
+        "persen_perbaikan": 41.46510281878255,
+        "bootstrap_ci95_persen_perbaikan": [
+          39.72491306368589,
+          43.129833028608346
+        ],
+        "wilcoxon_statistik": 221.0,
+        "wilcoxon_p": 2.039808557734777e-80,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.948,
+        "proporsi_workload_seri": 0.032
+      },
+      "menengah-nol-u0": {
+        "rerata_hybrid": 0.8230652794676666,
+        "rerata_pembanding": 1.8337421061466894,
+        "rerata_selisih_hybrid_minus_pembanding": -1.0106768266790227,
+        "bootstrap_ci95_selisih": [
+          -1.1146411519549122,
+          -0.9052716922616741
+        ],
+        "persen_perbaikan": 55.11553796421218,
+        "bootstrap_ci95_persen_perbaikan": [
+          53.44960577317423,
+          56.71055223982995
+        ],
+        "wilcoxon_statistik": 160.0,
+        "wilcoxon_p": 4.6564634085709085e-82,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.968,
+        "proporsi_workload_seri": 0.014
+      },
+      "menengah-nol-u30": {
+        "rerata_hybrid": 0.8453756833412018,
+        "rerata_pembanding": 1.8553122391925359,
+        "rerata_selisih_hybrid_minus_pembanding": -1.0099365558513336,
+        "bootstrap_ci95_selisih": [
+          -1.1161575602336975,
+          -0.9042511232641631
+        ],
+        "persen_perbaikan": 54.434856544194176,
+        "bootstrap_ci95_persen_perbaikan": [
+          52.694313372680874,
+          56.14819146401586
+        ],
+        "wilcoxon_statistik": 147.0,
+        "wilcoxon_p": 1.336613076283834e-81,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.966,
+        "proporsi_workload_seri": 0.02
+      },
+      "menengah-positif-u0": {
+        "rerata_hybrid": 0.6726260117084587,
+        "rerata_pembanding": 1.5910283050815284,
+        "rerata_selisih_hybrid_minus_pembanding": -0.9184022933730696,
+        "bootstrap_ci95_selisih": [
+          -1.028767218406868,
+          -0.8138263848138562
+        ],
+        "persen_perbaikan": 57.72381864230933,
+        "bootstrap_ci95_persen_perbaikan": [
+          56.08142169613172,
+          59.25699331702894
+        ],
+        "wilcoxon_statistik": 34.0,
+        "wilcoxon_p": 3.0161076120892883e-81,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.962,
+        "proporsi_workload_seri": 0.028
+      },
+      "menengah-positif-u30": {
+        "rerata_hybrid": 0.7045090567255744,
+        "rerata_pembanding": 1.6032720836425838,
+        "rerata_selisih_hybrid_minus_pembanding": -0.8987630269170094,
+        "bootstrap_ci95_selisih": [
+          -1.0083312490173286,
+          -0.7964999580120773
+        ],
+        "persen_perbaikan": 56.0580475445595,
+        "bootstrap_ci95_persen_perbaikan": [
+          54.301716743991946,
+          57.7306823353215
+        ],
+        "wilcoxon_statistik": 105.0,
+        "wilcoxon_p": 3.2062930567136506e-81,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 0.96,
+        "proporsi_workload_seri": 0.026
+      },
+      "tinggi-negatif-u0": {
+        "rerata_hybrid": 2.8172106438774187,
+        "rerata_pembanding": 6.744917700940097,
+        "rerata_selisih_hybrid_minus_pembanding": -3.9277070570626798,
+        "bootstrap_ci95_selisih": [
+          -4.256048705875274,
+          -3.6297048553615485
+        ],
+        "persen_perbaikan": 58.23209757644992,
+        "bootstrap_ci95_persen_perbaikan": [
+          57.20814752853912,
+          59.236017664912055
+        ],
+        "wilcoxon_statistik": 0.0,
+        "wilcoxon_p": 1.2647189486921487e-83,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 1.0,
+        "proporsi_workload_seri": 0.0
+      },
+      "tinggi-negatif-u30": {
+        "rerata_hybrid": 2.9431251700895817,
+        "rerata_pembanding": 6.796828361566496,
+        "rerata_selisih_hybrid_minus_pembanding": -3.8537031914769155,
+        "bootstrap_ci95_selisih": [
+          -4.17733762870239,
+          -3.560801371849598
+        ],
+        "persen_perbaikan": 56.69855094867711,
+        "bootstrap_ci95_persen_perbaikan": [
+          55.59466962398325,
+          57.801672757632716
+        ],
+        "wilcoxon_statistik": 0.0,
+        "wilcoxon_p": 1.2647189486921487e-83,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 1.0,
+        "proporsi_workload_seri": 0.0
+      },
+      "tinggi-nol-u0": {
+        "rerata_hybrid": 2.6024816533934083,
+        "rerata_pembanding": 7.400327991004942,
+        "rerata_selisih_hybrid_minus_pembanding": -4.797846337611534,
+        "bootstrap_ci95_selisih": [
+          -5.164144809601823,
+          -4.447862483891043
+        ],
+        "persen_perbaikan": 64.83288772393993,
+        "bootstrap_ci95_persen_perbaikan": [
+          64.017494183575,
+          65.65660454937596
+        ],
+        "wilcoxon_statistik": 0.0,
+        "wilcoxon_p": 1.2647189486921487e-83,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 1.0,
+        "proporsi_workload_seri": 0.0
+      },
+      "tinggi-nol-u30": {
+        "rerata_hybrid": 2.7502198282811094,
+        "rerata_pembanding": 7.466995739577013,
+        "rerata_selisih_hybrid_minus_pembanding": -4.716775911295903,
+        "bootstrap_ci95_selisih": [
+          -5.079039860635239,
+          -4.37313109247348
+        ],
+        "persen_perbaikan": 63.168321983843754,
+        "bootstrap_ci95_persen_perbaikan": [
+          62.3012011131502,
+          64.02553790899302
+        ],
+        "wilcoxon_statistik": 0.0,
+        "wilcoxon_p": 1.2647189486921487e-83,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 1.0,
+        "proporsi_workload_seri": 0.0
+      },
+      "tinggi-positif-u0": {
+        "rerata_hybrid": 2.343250496766537,
+        "rerata_pembanding": 7.008392036670406,
+        "rerata_selisih_hybrid_minus_pembanding": -4.66514153990387,
+        "bootstrap_ci95_selisih": [
+          -5.029882600034221,
+          -4.321816945565258
+        ],
+        "persen_perbaikan": 66.56507677501753,
+        "bootstrap_ci95_persen_perbaikan": [
+          65.76899149211657,
+          67.31681830279588
+        ],
+        "wilcoxon_statistik": 0.0,
+        "wilcoxon_p": 1.2647189486921487e-83,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 1.0,
+        "proporsi_workload_seri": 0.0
+      },
+      "tinggi-positif-u30": {
+        "rerata_hybrid": 2.473354830418884,
+        "rerata_pembanding": 7.080879223175778,
+        "rerata_selisih_hybrid_minus_pembanding": -4.607524392756895,
+        "bootstrap_ci95_selisih": [
+          -4.9718278235259685,
+          -4.257783487470912
+        ],
+        "persen_perbaikan": 65.06994749573511,
+        "bootstrap_ci95_persen_perbaikan": [
+          64.21659767631537,
+          65.9191963398972
+        ],
+        "wilcoxon_statistik": 0.0,
+        "wilcoxon_p": 1.2647189486921487e-83,
+        "n_pasangan": 500,
+        "proporsi_workload_hybrid_lebih_baik": 1.0,
+        "proporsi_workload_seri": 0.0
+      }
+    },
+    "oracle_k_per_sel": {
+      "rendah-negatif-u0": {
+        "k_oracle": 1.0,
+        "rerata_oracle": 0.6720128133712244,
+        "rerata_hybrid_k0.75": 0.6722982016967375,
+        "gap_oracle_minus_hybrid": -0.0002853883255130585,
+        "gap_persen_terhadap_hybrid": -0.04244966367495839,
+        "rerata_per_k": {
+          "0.25": 0.7022743306463138,
+          "0.5": 0.6786886839216768,
+          "0.75": 0.6722982016967375,
+          "1.0": 0.6720128133712244,
+          "1.5": 0.6812322216585698,
+          "2.0": 0.6918359369742338,
+          "3.0": 0.7085472270135051,
+          "4.0": 0.7147902503360117,
+          "6.0": 0.7284057450929242,
+          "8.0": 0.737678873547073
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "rendah-negatif-u30": {
+        "k_oracle": 0.75,
+        "rerata_oracle": 0.6794115746399132,
+        "rerata_hybrid_k0.75": 0.6794115746399132,
+        "gap_oracle_minus_hybrid": 0.0,
+        "gap_persen_terhadap_hybrid": 0.0,
+        "rerata_per_k": {
+          "0.25": 0.7007816746465574,
+          "0.5": 0.6827618518447764,
+          "0.75": 0.6794115746399132,
+          "1.0": 0.6808462517866033,
+          "1.5": 0.6909085694667284,
+          "2.0": 0.7028263448128278,
+          "3.0": 0.7232855633783278,
+          "4.0": 0.730689084629971,
+          "6.0": 0.7498147166782905,
+          "8.0": 0.7634838769022554
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "rendah-nol-u0": {
+        "k_oracle": 0.75,
+        "rerata_oracle": 0.37422973947702826,
+        "rerata_hybrid_k0.75": 0.37422973947702826,
+        "gap_oracle_minus_hybrid": 0.0,
+        "gap_persen_terhadap_hybrid": 0.0,
+        "rerata_per_k": {
+          "0.25": 0.42873110699420847,
+          "0.5": 0.3823263748181268,
+          "0.75": 0.37422973947702826,
+          "1.0": 0.37601604158378155,
+          "1.5": 0.39332126359577285,
+          "2.0": 0.4108773427474489,
+          "3.0": 0.434155058959769,
+          "4.0": 0.4476328202140807,
+          "6.0": 0.4697566719438488,
+          "8.0": 0.47843992284134734
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "rendah-nol-u30": {
+        "k_oracle": 0.75,
+        "rerata_oracle": 0.3842496893223648,
+        "rerata_hybrid_k0.75": 0.3842496893223648,
+        "gap_oracle_minus_hybrid": 0.0,
+        "gap_persen_terhadap_hybrid": 0.0,
+        "rerata_per_k": {
+          "0.25": 0.4327726259483021,
+          "0.5": 0.3906156284415748,
+          "0.75": 0.3842496893223648,
+          "1.0": 0.3874215661415408,
+          "1.5": 0.4063617762389919,
+          "2.0": 0.4236241914120892,
+          "3.0": 0.45049076222018175,
+          "4.0": 0.46673705612738353,
+          "6.0": 0.4852367858147023,
+          "8.0": 0.4966434367391914
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "rendah-positif-u0": {
+        "k_oracle": 0.75,
+        "rerata_oracle": 0.30910561262050446,
+        "rerata_hybrid_k0.75": 0.30910561262050446,
+        "gap_oracle_minus_hybrid": 0.0,
+        "gap_persen_terhadap_hybrid": 0.0,
+        "rerata_per_k": {
+          "0.25": 0.35871420250825914,
+          "0.5": 0.31571020118830234,
+          "0.75": 0.30910561262050446,
+          "1.0": 0.31332947647878934,
+          "1.5": 0.3375924860318206,
+          "2.0": 0.36237151842472237,
+          "3.0": 0.40651766981822673,
+          "4.0": 0.4295592404933839,
+          "6.0": 0.4621544198419926,
+          "8.0": 0.47537138239873317
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "rendah-positif-u30": {
+        "k_oracle": 0.75,
+        "rerata_oracle": 0.31886640813828454,
+        "rerata_hybrid_k0.75": 0.31886640813828454,
+        "gap_oracle_minus_hybrid": 0.0,
+        "gap_persen_terhadap_hybrid": 0.0,
+        "rerata_per_k": {
+          "0.25": 0.3602547332809144,
+          "0.5": 0.31979634050511585,
+          "0.75": 0.31886640813828454,
+          "1.0": 0.32687612095764007,
+          "1.5": 0.3531223075375062,
+          "2.0": 0.37859417643258986,
+          "3.0": 0.42090497807712984,
+          "4.0": 0.44705579959905284,
+          "6.0": 0.474006731517952,
+          "8.0": 0.4881224358802902
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "menengah-negatif-u0": {
+        "k_oracle": 1.0,
+        "rerata_oracle": 1.131426234645789,
+        "rerata_hybrid_k0.75": 1.1427341072028399,
+        "gap_oracle_minus_hybrid": -0.011307872557050791,
+        "gap_persen_terhadap_hybrid": -0.9895453794347628,
+        "rerata_per_k": {
+          "0.25": 1.260352778475228,
+          "0.5": 1.1653008521824981,
+          "0.75": 1.1427341072028399,
+          "1.0": 1.131426234645789,
+          "1.5": 1.1457221274606173,
+          "2.0": 1.1647988873145914,
+          "3.0": 1.195205433515365,
+          "4.0": 1.2212974916939847,
+          "6.0": 1.2653403851933045,
+          "8.0": 1.2872798240331076
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "menengah-negatif-u30": {
+        "k_oracle": 1.0,
+        "rerata_oracle": 1.1587959274756945,
+        "rerata_hybrid_k0.75": 1.160574429496774,
+        "gap_oracle_minus_hybrid": -0.0017785020210794311,
+        "gap_persen_terhadap_hybrid": -0.15324325401952818,
+        "rerata_per_k": {
+          "0.25": 1.2695919188438538,
+          "0.5": 1.1895279127759582,
+          "0.75": 1.160574429496774,
+          "1.0": 1.1587959274756945,
+          "1.5": 1.17404606085035,
+          "2.0": 1.204029031396004,
+          "3.0": 1.2510100072750465,
+          "4.0": 1.282891031479618,
+          "6.0": 1.3208124386126145,
+          "8.0": 1.3495741145809417
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "menengah-nol-u0": {
+        "k_oracle": 1.0,
+        "rerata_oracle": 0.8120709792000029,
+        "rerata_hybrid_k0.75": 0.8230652794676666,
+        "gap_oracle_minus_hybrid": -0.010994300267663681,
+        "gap_persen_terhadap_hybrid": -1.3357750037487255,
+        "rerata_per_k": {
+          "0.25": 0.9899111770801927,
+          "0.5": 0.8583775478017875,
+          "0.75": 0.8230652794676666,
+          "1.0": 0.8120709792000029,
+          "1.5": 0.848749247029017,
+          "2.0": 0.8856950067937341,
+          "3.0": 0.9431933131148121,
+          "4.0": 0.9788710463004832,
+          "6.0": 1.0280002942615405,
+          "8.0": 1.052870042840539
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "menengah-nol-u30": {
+        "k_oracle": 0.75,
+        "rerata_oracle": 0.8453756833412018,
+        "rerata_hybrid_k0.75": 0.8453756833412018,
+        "gap_oracle_minus_hybrid": 0.0,
+        "gap_persen_terhadap_hybrid": 0.0,
+        "rerata_per_k": {
+          "0.25": 1.0055384331209642,
+          "0.5": 0.8827499386175923,
+          "0.75": 0.8453756833412018,
+          "1.0": 0.8464268173600711,
+          "1.5": 0.8910777103482199,
+          "2.0": 0.9329820796295075,
+          "3.0": 0.9920693634185328,
+          "4.0": 1.0344005371458596,
+          "6.0": 1.0755839438526094,
+          "8.0": 1.1015976326981458
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "menengah-positif-u0": {
+        "k_oracle": 0.75,
+        "rerata_oracle": 0.6726260117084587,
+        "rerata_hybrid_k0.75": 0.6726260117084587,
+        "gap_oracle_minus_hybrid": 0.0,
+        "gap_persen_terhadap_hybrid": 0.0,
+        "rerata_per_k": {
+          "0.25": 0.8374706857741744,
+          "0.5": 0.7164806442892675,
+          "0.75": 0.6726260117084587,
+          "1.0": 0.6782549616131591,
+          "1.5": 0.7392430057896897,
+          "2.0": 0.8029049258211453,
+          "3.0": 0.9041504839049861,
+          "4.0": 0.9686535174711992,
+          "6.0": 1.0463912386449679,
+          "8.0": 1.0840904207298376
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "menengah-positif-u30": {
+        "k_oracle": 0.75,
+        "rerata_oracle": 0.7045090567255744,
+        "rerata_hybrid_k0.75": 0.7045090567255744,
+        "gap_oracle_minus_hybrid": 0.0,
+        "gap_persen_terhadap_hybrid": 0.0,
+        "rerata_per_k": {
+          "0.25": 0.8570140942195998,
+          "0.5": 0.7373359468232541,
+          "0.75": 0.7045090567255744,
+          "1.0": 0.7146495989344244,
+          "1.5": 0.7861723795352515,
+          "2.0": 0.8581114963379545,
+          "3.0": 0.9586086207042074,
+          "4.0": 1.0212586733730722,
+          "6.0": 1.0854009943108167,
+          "8.0": 1.1193967799300089
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "tinggi-negatif-u0": {
+        "k_oracle": 1.0,
+        "rerata_oracle": 2.77579380389736,
+        "rerata_hybrid_k0.75": 2.8172106438774187,
+        "gap_oracle_minus_hybrid": -0.04141683998005874,
+        "gap_persen_terhadap_hybrid": -1.470136429807584,
+        "rerata_per_k": {
+          "0.25": 3.235817950091756,
+          "0.5": 2.923494640377653,
+          "0.75": 2.8172106438774187,
+          "1.0": 2.77579380389736,
+          "1.5": 2.7839823374451442,
+          "2.0": 2.803701153112467,
+          "3.0": 2.8726448796769906,
+          "4.0": 2.9359424171370785,
+          "6.0": 3.0218809157964044,
+          "8.0": 3.0791293382992544
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "tinggi-negatif-u30": {
+        "k_oracle": 1.5,
+        "rerata_oracle": 2.916520399866039,
+        "rerata_hybrid_k0.75": 2.9431251700895817,
+        "gap_oracle_minus_hybrid": -0.026604770223542573,
+        "gap_persen_terhadap_hybrid": -0.9039632596643107,
+        "rerata_per_k": {
+          "0.25": 3.3298740688873405,
+          "0.5": 3.0281407846356405,
+          "0.75": 2.9431251700895817,
+          "1.0": 2.91845634758078,
+          "1.5": 2.916520399866039,
+          "2.0": 2.975047904131422,
+          "3.0": 3.073314289603795,
+          "4.0": 3.1397647034747895,
+          "6.0": 3.237776197471804,
+          "8.0": 3.313426545415113
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "tinggi-nol-u0": {
+        "k_oracle": 1.0,
+        "rerata_oracle": 2.5572630754907992,
+        "rerata_hybrid_k0.75": 2.6024816533934083,
+        "gap_oracle_minus_hybrid": -0.04521857790260908,
+        "gap_persen_terhadap_hybrid": -1.7375176437323971,
+        "rerata_per_k": {
+          "0.25": 3.1694887282547843,
+          "0.5": 2.76832212814351,
+          "0.75": 2.6024816533934083,
+          "1.0": 2.5572630754907992,
+          "1.5": 2.5945427634217375,
+          "2.0": 2.664836041761979,
+          "3.0": 2.7921222686195843,
+          "4.0": 2.876485153280272,
+          "6.0": 2.969433935439976,
+          "8.0": 3.0202271357007033
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "tinggi-nol-u30": {
+        "k_oracle": 1.0,
+        "rerata_oracle": 2.716481905648997,
+        "rerata_hybrid_k0.75": 2.7502198282811094,
+        "gap_oracle_minus_hybrid": -0.033737922632112394,
+        "gap_persen_terhadap_hybrid": -1.2267354880209207,
+        "rerata_per_k": {
+          "0.25": 3.3010700667255097,
+          "0.5": 2.891421220826948,
+          "0.75": 2.7502198282811094,
+          "1.0": 2.716481905648997,
+          "1.5": 2.776523125854308,
+          "2.0": 2.86184239523425,
+          "3.0": 2.986513116498111,
+          "4.0": 3.0659966272472765,
+          "6.0": 3.1584954124083753,
+          "8.0": 3.2127759459068312
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "tinggi-positif-u0": {
+        "k_oracle": 1.0,
+        "rerata_oracle": 2.3212598052829967,
+        "rerata_hybrid_k0.75": 2.343250496766537,
+        "gap_oracle_minus_hybrid": -0.02199069148354038,
+        "gap_persen_terhadap_hybrid": -0.9384695112146757,
+        "rerata_per_k": {
+          "0.25": 2.9194174380880806,
+          "0.5": 2.495744134288101,
+          "0.75": 2.343250496766537,
+          "1.0": 2.3212598052829967,
+          "1.5": 2.409990012993689,
+          "2.0": 2.540664614147025,
+          "3.0": 2.7668616327810094,
+          "4.0": 2.910911555303319,
+          "6.0": 3.0682748285125783,
+          "8.0": 3.1431723045713844
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      },
+      "tinggi-positif-u30": {
+        "k_oracle": 0.75,
+        "rerata_oracle": 2.473354830418884,
+        "rerata_hybrid_k0.75": 2.473354830418884,
+        "gap_oracle_minus_hybrid": 0.0,
+        "gap_persen_terhadap_hybrid": 0.0,
+        "rerata_per_k": {
+          "0.25": 3.038163769396857,
+          "0.5": 2.6228671443622074,
+          "0.75": 2.473354830418884,
+          "1.0": 2.474146931731355,
+          "1.5": 2.60737995515515,
+          "2.0": 2.761079829732574,
+          "3.0": 2.9794813743063098,
+          "4.0": 3.100460462958169,
+          "6.0": 3.2460879057237944,
+          "8.0": 3.3149495169401217
+        },
+        "catatan": "k dipilih pada holdout sel itu sendiri: batas atas tidak realistis, tanpa uji inferensial"
+      }
+    },
+    "oracle_k_ringkasan": {
+      "rerata_gap_persen_terhadap_hybrid": -0.4887686462954368,
+      "rentang_gap_persen": [
+        -1.7375176437323971,
+        0.0
+      ],
+      "rerata_gap_absolut": -0.010740825855176118,
+      "distribusi_k_oracle": {
+        "0.25": 0,
+        "0.5": 0,
+        "0.75": 9,
+        "1.0": 8,
+        "1.5": 1,
+        "2.0": 0,
+        "3.0": 0,
+        "4.0": 0,
+        "6.0": 0,
+        "8.0": 0
+      },
+      "jumlah_sel_k_oracle_0.75": 9,
+      "per_beban_rerata_gap_persen": {
+        "rendah": -0.007074943945826399,
+        "menengah": -0.41309393953383605,
+        "tinggi": -1.046137055406648
+      }
+    }
+  },
+  "poin2_sensitivitas_k": {
+    "per_k": {
+      "0.25": {
+        "k": 0.25,
+        "rerata_semua_sel": 1.5665133212768276,
+        "rerata_per_beban": {
+          "rendah": 0.4972547790040926,
+          "menengah": 1.036646514585669,
+          "tinggi": 3.1656386702407215
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 16.479775047892947,
+        "jumlah_sel_k_terbaik": 0,
+        "jumlah_sel_dalam_1_persen_oracle": 0,
+        "jumlah_sel_dalam_5_persen_oracle": 2,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": 17.40686015403305
+      },
+      "0.5": {
+        "k": 0.5,
+        "rerata_semua_sel": 1.3916478875468885,
+        "rerata_per_beban": {
+          "rendah": 0.46164984678659554,
+          "menengah": 0.9249621404150596,
+          "tinggi": 2.78833167543901
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 4.0048369754001465,
+        "jumlah_sel_k_terbaik": 0,
+        "jumlah_sel_dalam_1_persen_oracle": 3,
+        "jumlah_sel_dalam_5_persen_oracle": 11,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": 4.3010657475281295
+      },
+      "0.75": {
+        "k": 0.75,
+        "rerata_semua_sel": 1.3342604675924605,
+        "rerata_per_beban": {
+          "rendah": 0.45636020431580543,
+          "menengah": 0.8914807613237526,
+          "tinggi": 2.654940437137823
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 0.4950608143363237,
+        "jumlah_sel_k_terbaik": 9,
+        "jumlah_sel_dalam_1_persen_oracle": 14,
+        "jumlah_sel_dalam_5_persen_oracle": 18,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": 0.0
+      },
+      "1.0": {
+        "k": 1.0,
+        "rerata_semua_sel": 1.3256404810656115,
+        "rerata_per_beban": {
+          "rendah": 0.45941704505326325,
+          "menengah": 0.8902707532048568,
+          "tinggi": 2.627233644938715
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 0.43840890570665664,
+        "jumlah_sel_k_terbaik": 8,
+        "jumlah_sel_dalam_1_persen_oracle": 15,
+        "jumlah_sel_dalam_5_persen_oracle": 18,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": -0.6460497583656163
+      },
+      "1.5": {
+        "k": 1.5,
+        "rerata_semua_sel": 1.3631382083488113,
+        "rerata_per_beban": {
+          "rendah": 0.4770897707548982,
+          "menengah": 0.930835088502191,
+          "tinggi": 2.681489765789345
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 4.504520456767205,
+        "jumlah_sel_k_terbaik": 1,
+        "jumlah_sel_dalam_1_persen_oracle": 2,
+        "jumlah_sel_dalam_5_persen_oracle": 10,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": 2.16432559142352
+      },
+      "2.0": {
+        "k": 2.0,
+        "rerata_semua_sel": 1.4125457153453647,
+        "rerata_per_beban": {
+          "rendah": 0.49502158513398536,
+          "menengah": 0.9747535712154896,
+          "tinggi": 2.7678619896866197
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 9.083782533901749,
+        "jumlah_sel_k_terbaik": 0,
+        "jumlah_sel_dalam_1_persen_oracle": 0,
+        "jumlah_sel_dalam_5_persen_oracle": 7,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": 5.867313740784213
+      },
+      "3.0": {
+        "k": 3.0,
+        "rerata_semua_sel": 1.4921708912714384,
+        "rerata_per_beban": {
+          "rendah": 0.5239835432445233,
+          "menengah": 1.0407062036554917,
+          "tinggi": 2.9118229269143
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 16.327375745854447,
+        "jumlah_sel_k_terbaik": 0,
+        "jumlah_sel_dalam_1_persen_oracle": 0,
+        "jumlah_sel_dalam_5_persen_oracle": 1,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": 11.835052264113877
+      },
+      "4.0": {
+        "k": 4.0,
+        "rerata_semua_sel": 1.5429665260147225,
+        "rerata_per_beban": {
+          "rendah": 0.5394107085666473,
+          "menengah": 1.0845620495773696,
+          "tinggi": 3.00492681990015
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 20.789872138401336,
+        "jumlah_sel_k_terbaik": 0,
+        "jumlah_sel_dalam_1_persen_oracle": 0,
+        "jumlah_sel_dalam_5_persen_oracle": 0,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": 15.642077652113246
+      },
+      "6.0": {
+        "k": 6.0,
+        "rerata_semua_sel": 1.60515853117325,
+        "rerata_per_beban": {
+          "rendah": 0.5615625118149518,
+          "menengah": 1.1369215491459757,
+          "tinggi": 3.1169915325588224
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 26.31634536276755,
+        "jumlah_sel_k_terbaik": 0,
+        "jumlah_sel_dalam_1_persen_oracle": 0,
+        "jumlah_sel_dalam_5_persen_oracle": 0,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": 20.303236898684244
+      },
+      "8.0": {
+        "k": 8.0,
+        "rerata_semua_sel": 1.6399016405530489,
+        "rerata_per_beban": {
+          "rendah": 0.5732899880514818,
+          "menengah": 1.1658014691354304,
+          "tinggi": 3.1806134644722346
+        },
+        "rerata_regret_persen_vs_oracle_per_sel": 29.262225734582938,
+        "jumlah_sel_k_terbaik": 0,
+        "jumlah_sel_dalam_1_persen_oracle": 0,
+        "jumlah_sel_dalam_5_persen_oracle": 0,
+        "selisih_persen_vs_k0.75_rerata_semua_sel": 22.907159462806185
+      }
+    },
+    "k_terbaik_rerata_holdout_semua_sel": 1.0,
+    "catatan": "deskriptif pada holdout; k resmi tetap 0,75 dari data latih"
+  },
+  "poin3_diagnostik_per_sel": {
+    "rendah-negatif-u0": {
+      "beban": "rendah",
+      "korelasi": "negatif",
+      "rho": -1.0,
+      "ketidakpastian": 0.0,
+      "rerata_jumlah_tugas": 40.0,
+      "rerata_durasi_total_jam": 189.2022074879436,
+      "sd_durasi_total_jam": 19.063864553767697,
+      "utilisasi_terealisasi_horizon_rerata": 0.4619194518748624,
+      "utilisasi_terealisasi_horizon_sd": 0.046542638070721905,
+      "utilisasi_terealisasi_masa_release_rerata": 0.5279079449998426,
+      "lead_time_kalender_rerata_hari": 6.241963835147976,
+      "slack_awal_rerata_jam_fokus": 17.965976397989415,
+      "slack_awal_median_jam_fokus": 15.058371978829664,
+      "proporsi_slack_awal_nonpositif": 0.0278,
+      "spearman_bobot_lead_pooled": -0.6660086097991716,
+      "spearman_bobot_lead_rerata_per_workload": -0.6573115238411097,
+      "spearman_bobot_slack_awal_pooled": -0.6335367073342979,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.626593198275061
+    },
+    "rendah-negatif-u30": {
+      "beban": "rendah",
+      "korelasi": "negatif",
+      "rho": -1.0,
+      "ketidakpastian": 0.3,
+      "rerata_jumlah_tugas": 40.0,
+      "rerata_durasi_total_jam": 189.2022074879436,
+      "sd_durasi_total_jam": 19.063864553767697,
+      "utilisasi_terealisasi_horizon_rerata": 0.4619194518748624,
+      "utilisasi_terealisasi_horizon_sd": 0.046542638070721905,
+      "utilisasi_terealisasi_masa_release_rerata": 0.5279079449998426,
+      "lead_time_kalender_rerata_hari": 6.241963835147976,
+      "slack_awal_rerata_jam_fokus": 17.77033787824519,
+      "slack_awal_median_jam_fokus": 14.932223769793241,
+      "proporsi_slack_awal_nonpositif": 0.0374,
+      "spearman_bobot_lead_pooled": -0.6660086097991716,
+      "spearman_bobot_lead_rerata_per_workload": -0.6573115238411097,
+      "spearman_bobot_slack_awal_pooled": -0.6273208858014436,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.6195413508525864
+    },
+    "rendah-nol-u0": {
+      "beban": "rendah",
+      "korelasi": "nol",
+      "rho": 0.0,
+      "ketidakpastian": 0.0,
+      "rerata_jumlah_tugas": 40.0,
+      "rerata_durasi_total_jam": 189.2022074879436,
+      "sd_durasi_total_jam": 19.063864553767697,
+      "utilisasi_terealisasi_horizon_rerata": 0.4619194518748624,
+      "utilisasi_terealisasi_horizon_sd": 0.046542638070721905,
+      "utilisasi_terealisasi_masa_release_rerata": 0.5279079449998426,
+      "lead_time_kalender_rerata_hari": 5.5330114150958245,
+      "slack_awal_rerata_jam_fokus": 15.41758681206512,
+      "slack_awal_median_jam_fokus": 13.88752142763419,
+      "proporsi_slack_awal_nonpositif": 0.0199,
+      "spearman_bobot_lead_pooled": -0.0059034481790262135,
+      "spearman_bobot_lead_rerata_per_workload": -0.006908296626010058,
+      "spearman_bobot_slack_awal_pooled": -0.006486838618546946,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.007748357725639157
+    },
+    "rendah-nol-u30": {
+      "beban": "rendah",
+      "korelasi": "nol",
+      "rho": 0.0,
+      "ketidakpastian": 0.3,
+      "rerata_jumlah_tugas": 40.0,
+      "rerata_durasi_total_jam": 189.2022074879436,
+      "sd_durasi_total_jam": 19.063864553767697,
+      "utilisasi_terealisasi_horizon_rerata": 0.4619194518748624,
+      "utilisasi_terealisasi_horizon_sd": 0.046542638070721905,
+      "utilisasi_terealisasi_masa_release_rerata": 0.5279079449998426,
+      "lead_time_kalender_rerata_hari": 5.5330114150958245,
+      "slack_awal_rerata_jam_fokus": 15.221948292320896,
+      "slack_awal_median_jam_fokus": 13.828991339873113,
+      "proporsi_slack_awal_nonpositif": 0.0286,
+      "spearman_bobot_lead_pooled": -0.0059034481790262135,
+      "spearman_bobot_lead_rerata_per_workload": -0.006908296626010058,
+      "spearman_bobot_slack_awal_pooled": -0.006886585101783183,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.008764808828653563
+    },
+    "rendah-positif-u0": {
+      "beban": "rendah",
+      "korelasi": "positif",
+      "rho": 1.0,
+      "ketidakpastian": 0.0,
+      "rerata_jumlah_tugas": 40.0,
+      "rerata_durasi_total_jam": 189.2022074879436,
+      "sd_durasi_total_jam": 19.063864553767697,
+      "utilisasi_terealisasi_horizon_rerata": 0.4619194518748624,
+      "utilisasi_terealisasi_horizon_sd": 0.046542638070721905,
+      "utilisasi_terealisasi_masa_release_rerata": 0.5279079449998426,
+      "lead_time_kalender_rerata_hari": 5.738317544540235,
+      "slack_awal_rerata_jam_fokus": 16.11823835094027,
+      "slack_awal_median_jam_fokus": 12.96536067840476,
+      "proporsi_slack_awal_nonpositif": 0.0352,
+      "spearman_bobot_lead_pooled": 0.660090672030077,
+      "spearman_bobot_lead_rerata_per_workload": 0.6496916012986902,
+      "spearman_bobot_slack_awal_pooled": 0.6266916800016886,
+      "spearman_bobot_slack_awal_rerata_per_workload": 0.6172445306053232
+    },
+    "rendah-positif-u30": {
+      "beban": "rendah",
+      "korelasi": "positif",
+      "rho": 1.0,
+      "ketidakpastian": 0.3,
+      "rerata_jumlah_tugas": 40.0,
+      "rerata_durasi_total_jam": 189.2022074879436,
+      "sd_durasi_total_jam": 19.063864553767697,
+      "utilisasi_terealisasi_horizon_rerata": 0.4619194518748624,
+      "utilisasi_terealisasi_horizon_sd": 0.046542638070721905,
+      "utilisasi_terealisasi_masa_release_rerata": 0.5279079449998426,
+      "lead_time_kalender_rerata_hari": 5.738317544540235,
+      "slack_awal_rerata_jam_fokus": 15.92259983119605,
+      "slack_awal_median_jam_fokus": 12.825963787531819,
+      "proporsi_slack_awal_nonpositif": 0.0437,
+      "spearman_bobot_lead_pooled": 0.660090672030077,
+      "spearman_bobot_lead_rerata_per_workload": 0.6496916012986902,
+      "spearman_bobot_slack_awal_pooled": 0.6176584417968368,
+      "spearman_bobot_slack_awal_rerata_per_workload": 0.6075818269352137
+    },
+    "menengah-negatif-u0": {
+      "beban": "menengah",
+      "korelasi": "negatif",
+      "rho": -1.0,
+      "ketidakpastian": 0.0,
+      "rerata_jumlah_tugas": 55.0,
+      "rerata_durasi_total_jam": 259.9852459082967,
+      "sd_durasi_total_jam": 22.188496865315035,
+      "utilisasi_terealisasi_horizon_rerata": 0.6347296042683023,
+      "utilisasi_terealisasi_horizon_sd": 0.05417113492508553,
+      "utilisasi_terealisasi_masa_release_rerata": 0.725405262020917,
+      "lead_time_kalender_rerata_hari": 6.202351851831718,
+      "slack_awal_rerata_jam_fokus": 17.82542553215164,
+      "slack_awal_median_jam_fokus": 14.974336826907379,
+      "proporsi_slack_awal_nonpositif": 0.029272727272727273,
+      "spearman_bobot_lead_pooled": -0.6663378595163598,
+      "spearman_bobot_lead_rerata_per_workload": -0.6601253134255798,
+      "spearman_bobot_slack_awal_pooled": -0.633721095150369,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.628078589188088
+    },
+    "menengah-negatif-u30": {
+      "beban": "menengah",
+      "korelasi": "negatif",
+      "rho": -1.0,
+      "ketidakpastian": 0.3,
+      "rerata_jumlah_tugas": 55.0,
+      "rerata_durasi_total_jam": 259.9852459082967,
+      "sd_durasi_total_jam": 22.188496865315035,
+      "utilisasi_terealisasi_horizon_rerata": 0.6347296042683023,
+      "utilisasi_terealisasi_horizon_sd": 0.05417113492508553,
+      "utilisasi_terealisasi_masa_release_rerata": 0.725405262020917,
+      "lead_time_kalender_rerata_hari": 6.202351851831718,
+      "slack_awal_rerata_jam_fokus": 17.62444565233728,
+      "slack_awal_median_jam_fokus": 14.826208925727084,
+      "proporsi_slack_awal_nonpositif": 0.03869090909090909,
+      "spearman_bobot_lead_pooled": -0.6663378595163598,
+      "spearman_bobot_lead_rerata_per_workload": -0.6601253134255798,
+      "spearman_bobot_slack_awal_pooled": -0.6269119020713604,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.6206179707097401
+    },
+    "menengah-nol-u0": {
+      "beban": "menengah",
+      "korelasi": "nol",
+      "rho": 0.0,
+      "ketidakpastian": 0.0,
+      "rerata_jumlah_tugas": 55.0,
+      "rerata_durasi_total_jam": 259.9852459082967,
+      "sd_durasi_total_jam": 22.188496865315035,
+      "utilisasi_terealisasi_horizon_rerata": 0.6347296042683023,
+      "utilisasi_terealisasi_horizon_sd": 0.05417113492508553,
+      "utilisasi_terealisasi_masa_release_rerata": 0.725405262020917,
+      "lead_time_kalender_rerata_hari": 5.508328814858715,
+      "slack_awal_rerata_jam_fokus": 15.332304672886822,
+      "slack_awal_median_jam_fokus": 13.854921361349007,
+      "proporsi_slack_awal_nonpositif": 0.02090909090909091,
+      "spearman_bobot_lead_pooled": -0.006420941987537066,
+      "spearman_bobot_lead_rerata_per_workload": -0.007154049330794826,
+      "spearman_bobot_slack_awal_pooled": -0.006492931753721221,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.006366759261633076
+    },
+    "menengah-nol-u30": {
+      "beban": "menengah",
+      "korelasi": "nol",
+      "rho": 0.0,
+      "ketidakpastian": 0.3,
+      "rerata_jumlah_tugas": 55.0,
+      "rerata_durasi_total_jam": 259.9852459082967,
+      "sd_durasi_total_jam": 22.188496865315035,
+      "utilisasi_terealisasi_horizon_rerata": 0.6347296042683023,
+      "utilisasi_terealisasi_horizon_sd": 0.05417113492508553,
+      "utilisasi_terealisasi_masa_release_rerata": 0.725405262020917,
+      "lead_time_kalender_rerata_hari": 5.508328814858715,
+      "slack_awal_rerata_jam_fokus": 15.131324793072464,
+      "slack_awal_median_jam_fokus": 13.784701034322516,
+      "proporsi_slack_awal_nonpositif": 0.029163636363636364,
+      "spearman_bobot_lead_pooled": -0.006420941987537066,
+      "spearman_bobot_lead_rerata_per_workload": -0.007154049330794826,
+      "spearman_bobot_slack_awal_pooled": -0.006662808695688717,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.00749781234707041
+    },
+    "menengah-positif-u0": {
+      "beban": "menengah",
+      "korelasi": "positif",
+      "rho": 1.0,
+      "ketidakpastian": 0.0,
+      "rerata_jumlah_tugas": 55.0,
+      "rerata_durasi_total_jam": 259.9852459082967,
+      "sd_durasi_total_jam": 22.188496865315035,
+      "utilisasi_terealisasi_horizon_rerata": 0.6347296042683023,
+      "utilisasi_terealisasi_horizon_sd": 0.05417113492508553,
+      "utilisasi_terealisasi_masa_release_rerata": 0.725405262020917,
+      "lead_time_kalender_rerata_hari": 5.728926878608821,
+      "slack_awal_rerata_jam_fokus": 16.086621778944654,
+      "slack_awal_median_jam_fokus": 12.830410732131412,
+      "proporsi_slack_awal_nonpositif": 0.03567272727272727,
+      "spearman_bobot_lead_pooled": 0.659817525187295,
+      "spearman_bobot_lead_rerata_per_workload": 0.6523573218322394,
+      "spearman_bobot_slack_awal_pooled": 0.626790762666149,
+      "spearman_bobot_slack_awal_rerata_per_workload": 0.6198079713863638
+    },
+    "menengah-positif-u30": {
+      "beban": "menengah",
+      "korelasi": "positif",
+      "rho": 1.0,
+      "ketidakpastian": 0.3,
+      "rerata_jumlah_tugas": 55.0,
+      "rerata_durasi_total_jam": 259.9852459082967,
+      "sd_durasi_total_jam": 22.188496865315035,
+      "utilisasi_terealisasi_horizon_rerata": 0.6347296042683023,
+      "utilisasi_terealisasi_horizon_sd": 0.05417113492508553,
+      "utilisasi_terealisasi_masa_release_rerata": 0.725405262020917,
+      "lead_time_kalender_rerata_hari": 5.728926878608821,
+      "slack_awal_rerata_jam_fokus": 15.885641899130293,
+      "slack_awal_median_jam_fokus": 12.731306834436385,
+      "proporsi_slack_awal_nonpositif": 0.04418181818181818,
+      "spearman_bobot_lead_pooled": 0.659817525187295,
+      "spearman_bobot_lead_rerata_per_workload": 0.6523573218322394,
+      "spearman_bobot_slack_awal_pooled": 0.6185184270949678,
+      "spearman_bobot_slack_awal_rerata_per_workload": 0.6111270808358983
+    },
+    "tinggi-negatif-u0": {
+      "beban": "tinggi",
+      "korelasi": "negatif",
+      "rho": -1.0,
+      "ketidakpastian": 0.0,
+      "rerata_jumlah_tugas": 72.0,
+      "rerata_durasi_total_jam": 340.95974870357145,
+      "sd_durasi_total_jam": 24.7527473454989,
+      "utilisasi_terealisasi_horizon_rerata": 0.8324212614833287,
+      "utilisasi_terealisasi_horizon_sd": 0.06043151207397193,
+      "utilisasi_terealisasi_masa_release_rerata": 0.9513385845523756,
+      "lead_time_kalender_rerata_hari": 6.2154654973168375,
+      "slack_awal_rerata_jam_fokus": 17.871729557966454,
+      "slack_awal_median_jam_fokus": 14.986948639006952,
+      "proporsi_slack_awal_nonpositif": 0.02975,
+      "spearman_bobot_lead_pooled": -0.6659152502675184,
+      "spearman_bobot_lead_rerata_per_workload": -0.6609559492942203,
+      "spearman_bobot_slack_awal_pooled": -0.6336366300733912,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.6288269405706736
+    },
+    "tinggi-negatif-u30": {
+      "beban": "tinggi",
+      "korelasi": "negatif",
+      "rho": -1.0,
+      "ketidakpastian": 0.3,
+      "rerata_jumlah_tugas": 72.0,
+      "rerata_durasi_total_jam": 340.95974870357145,
+      "sd_durasi_total_jam": 24.7527473454989,
+      "utilisasi_terealisasi_horizon_rerata": 0.8324212614833287,
+      "utilisasi_terealisasi_horizon_sd": 0.06043151207397193,
+      "utilisasi_terealisasi_masa_release_rerata": 0.9513385845523756,
+      "lead_time_kalender_rerata_hari": 6.2154654973168375,
+      "slack_awal_rerata_jam_fokus": 17.668915184792038,
+      "slack_awal_median_jam_fokus": 14.832893834800677,
+      "proporsi_slack_awal_nonpositif": 0.03908333333333333,
+      "spearman_bobot_lead_pooled": -0.6659152502675184,
+      "spearman_bobot_lead_rerata_per_workload": -0.6609559492942203,
+      "spearman_bobot_slack_awal_pooled": -0.6268554226475965,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.6219537209660585
+    },
+    "tinggi-nol-u0": {
+      "beban": "tinggi",
+      "korelasi": "nol",
+      "rho": 0.0,
+      "ketidakpastian": 0.0,
+      "rerata_jumlah_tugas": 72.0,
+      "rerata_durasi_total_jam": 340.95974870357145,
+      "sd_durasi_total_jam": 24.7527473454989,
+      "utilisasi_terealisasi_horizon_rerata": 0.8324212614833287,
+      "utilisasi_terealisasi_horizon_sd": 0.06043151207397193,
+      "utilisasi_terealisasi_masa_release_rerata": 0.9513385845523756,
+      "lead_time_kalender_rerata_hari": 5.524676931475746,
+      "slack_awal_rerata_jam_fokus": 15.386604491645672,
+      "slack_awal_median_jam_fokus": 13.868753959708151,
+      "proporsi_slack_awal_nonpositif": 0.021222222222222222,
+      "spearman_bobot_lead_pooled": -0.006494688967494984,
+      "spearman_bobot_lead_rerata_per_workload": -0.006956190608326277,
+      "spearman_bobot_slack_awal_pooled": -0.006415874298934209,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.00623291871279671
+    },
+    "tinggi-nol-u30": {
+      "beban": "tinggi",
+      "korelasi": "nol",
+      "rho": 0.0,
+      "ketidakpastian": 0.3,
+      "rerata_jumlah_tugas": 72.0,
+      "rerata_durasi_total_jam": 340.95974870357145,
+      "sd_durasi_total_jam": 24.7527473454989,
+      "utilisasi_terealisasi_horizon_rerata": 0.8324212614833287,
+      "utilisasi_terealisasi_horizon_sd": 0.06043151207397193,
+      "utilisasi_terealisasi_masa_release_rerata": 0.9513385845523756,
+      "lead_time_kalender_rerata_hari": 5.524676931475746,
+      "slack_awal_rerata_jam_fokus": 15.183790118471254,
+      "slack_awal_median_jam_fokus": 13.797373266668895,
+      "proporsi_slack_awal_nonpositif": 0.029277777777777778,
+      "spearman_bobot_lead_pooled": -0.006494688967494984,
+      "spearman_bobot_lead_rerata_per_workload": -0.006956190608326277,
+      "spearman_bobot_slack_awal_pooled": -0.0065275384672171454,
+      "spearman_bobot_slack_awal_rerata_per_workload": -0.006762440675536915
+    },
+    "tinggi-positif-u0": {
+      "beban": "tinggi",
+      "korelasi": "positif",
+      "rho": 1.0,
+      "ketidakpastian": 0.0,
+      "rerata_jumlah_tugas": 72.0,
+      "rerata_durasi_total_jam": 340.95974870357145,
+      "sd_durasi_total_jam": 24.7527473454989,
+      "utilisasi_terealisasi_horizon_rerata": 0.8324212614833287,
+      "utilisasi_terealisasi_horizon_sd": 0.06043151207397193,
+      "utilisasi_terealisasi_masa_release_rerata": 0.9513385845523756,
+      "lead_time_kalender_rerata_hari": 5.751882140476885,
+      "slack_awal_rerata_jam_fokus": 16.165340289196156,
+      "slack_awal_median_jam_fokus": 12.867264211096423,
+      "proporsi_slack_awal_nonpositif": 0.035583333333333335,
+      "spearman_bobot_lead_pooled": 0.6581358235630355,
+      "spearman_bobot_lead_rerata_per_workload": 0.6526374746305129,
+      "spearman_bobot_slack_awal_pooled": 0.6252868488782546,
+      "spearman_bobot_slack_awal_rerata_per_workload": 0.6197413673717217
+    },
+    "tinggi-positif-u30": {
+      "beban": "tinggi",
+      "korelasi": "positif",
+      "rho": 1.0,
+      "ketidakpastian": 0.3,
+      "rerata_jumlah_tugas": 72.0,
+      "rerata_durasi_total_jam": 340.95974870357145,
+      "sd_durasi_total_jam": 24.7527473454989,
+      "utilisasi_terealisasi_horizon_rerata": 0.8324212614833287,
+      "utilisasi_terealisasi_horizon_sd": 0.06043151207397193,
+      "utilisasi_terealisasi_masa_release_rerata": 0.9513385845523756,
+      "lead_time_kalender_rerata_hari": 5.751882140476885,
+      "slack_awal_rerata_jam_fokus": 15.962525916021736,
+      "slack_awal_median_jam_fokus": 12.752713788330404,
+      "proporsi_slack_awal_nonpositif": 0.04436111111111111,
+      "spearman_bobot_lead_pooled": 0.6581358235630355,
+      "spearman_bobot_lead_rerata_per_workload": 0.6526374746305129,
+      "spearman_bobot_slack_awal_pooled": 0.6171600576673381,
+      "spearman_bobot_slack_awal_rerata_per_workload": 0.6112127695490039
+    }
+  },
+  "poin4_proporsi_bobot_terlambat": {
+    "rerata_semua_sel_per_kebijakan": {
+      "EDF": 0.29001403622989264,
+      "Priority Scheduling": 0.17156444472652244,
+      "Hybrid slack-bobot": 0.16881942018689688,
+      "FCFS": 0.3043300832750699,
+      "SPT": 0.18649628073971922,
+      "WSPT": 0.1539772328364502,
+      "Least slack": 0.30829741082307344,
+      "Critical ratio": 0.3290848405308165,
+      "ATC oracle-k (tidak realistis)": 0.15905911368291104
+    },
+    "rerata_per_beban": {
+      "rendah": {
+        "EDF": 0.12459370440728715,
+        "Priority Scheduling": 0.10704199117312271,
+        "Hybrid slack-bobot": 0.10054327669984142,
+        "FCFS": 0.14295002467708634,
+        "SPT": 0.11656067932412878,
+        "WSPT": 0.10356667768515548,
+        "Least slack": 0.13335389280887688,
+        "Critical ratio": 0.14477858208245128
+      },
+      "menengah": {
+        "EDF": 0.230528327772007,
+        "Priority Scheduling": 0.16223644171209128,
+        "Hybrid slack-bobot": 0.15375663208679713,
+        "FCFS": 0.25728992575721116,
+        "SPT": 0.17865903123520296,
+        "WSPT": 0.14971006770581524,
+        "Least slack": 0.24964222267093755,
+        "Critical ratio": 0.27223215830688013
+      },
+      "tinggi": {
+        "EDF": 0.5149200765103839,
+        "Priority Scheduling": 0.2454149012943533,
+        "Hybrid slack-bobot": 0.25215835177405205,
+        "FCFS": 0.5127502993909122,
+        "SPT": 0.264269131659826,
+        "WSPT": 0.20865495311837995,
+        "Least slack": 0.5418961169894058,
+        "Critical ratio": 0.5702437812031181
+      }
+    },
+    "per_sel_csv": "sensitivitas-proporsi-bobot-terlambat-per-sel.csv"
+  },
+  "poin5_skenario_sensitivitas": {
+    "baseline": {
+      "jumlah_sel": 18,
+      "jumlah_sel_hybrid_terendah": 18,
+      "rerata_hybrid_semua_sel": 1.3342604675924603,
+      "rerata_persen_perbaikan_vs_terbaik_non_hybrid": 24.149727434798802,
+      "rentang_persen_perbaikan": [
+        7.676578941238856,
+        42.75311248071246
+      ],
+      "rerata_persen_perbaikan_vs_cr": 50.304516081586684,
+      "per_beban": {
+        "rendah": {
+          "rerata_hybrid": 0.4563602043158053,
+          "rerata_persen_perbaikan": 22.35215708635653
+        },
+        "menengah": {
+          "rerata_hybrid": 0.8914807613237525,
+          "rerata_persen_perbaikan": 28.505155315670333
+        },
+        "tinggi": {
+          "rerata_hybrid": 2.654940437137823,
+          "rerata_persen_perbaikan": 21.591869902369538
+        }
+      }
+    },
+    "ketidakpastian_60_persen": {
+      "jumlah_sel": 9,
+      "jumlah_sel_hybrid_terendah": 9,
+      "rerata_hybrid_semua_sel": 1.5284630698441815,
+      "rerata_persen_perbaikan_vs_terbaik_non_hybrid": 20.07533171543378,
+      "rentang_persen_perbaikan": [
+        5.117992399284196,
+        37.73223661323828
+      ],
+      "rerata_persen_perbaikan_vs_cr": 46.60726147473985,
+      "per_beban": {
+        "rendah": {
+          "rerata_hybrid": 0.4851704262291308,
+          "rerata_persen_perbaikan": 16.954298929245358
+        },
+        "menengah": {
+          "rerata_hybrid": 0.9884899155461766,
+          "rerata_persen_perbaikan": 23.27474644589248
+        },
+        "tinggi": {
+          "rerata_hybrid": 3.1117288677572366,
+          "rerata_persen_perbaikan": 19.996949771163504
+        }
+      },
+      "degradasi_hybrid": {
+        "vs_u0_rerata_kenaikan_persen_hybrid": 14.157949028553698,
+        "vs_u0_rentang_kenaikan_persen": [
+          3.8587205446844575,
+          23.30389455123727
+        ],
+        "vs_u30_rerata_kenaikan_persen_hybrid": 10.222482505931543,
+        "vs_u30_rentang_kenaikan_persen": [
+          2.771329866910155,
+          16.81781708267969
+        ]
+      }
+    },
+    "kapasitas_minus_20_persen": {
+      "jumlah_sel": 18,
+      "jumlah_sel_hybrid_terendah": 18,
+      "rerata_hybrid_semua_sel": 3.751574272949596,
+      "rerata_persen_perbaikan_vs_terbaik_non_hybrid": 14.367260956998535,
+      "rentang_persen_perbaikan": [
+        3.754920284291857,
+        29.41198961841665
+      ],
+      "rerata_persen_perbaikan_vs_cr": 54.02352728301792,
+      "per_beban": {
+        "rendah": {
+          "rerata_hybrid": 1.0026783881585837,
+          "rerata_persen_perbaikan": 19.100208640157735
+        },
+        "menengah": {
+          "rerata_hybrid": 2.511939445018072,
+          "rerata_persen_perbaikan": 16.55057829998941
+        },
+        "tinggi": {
+          "rerata_hybrid": 7.740104985672132,
+          "rerata_persen_perbaikan": 7.450995930848461
+        }
+      },
+      "skala_kapasitas": 0.8,
+      "kapasitas_total_horizon_jam": 327.68000000000006,
+      "perubahan_rerata_hybrid_vs_baseline_persen": 168.85322587895868,
+      "rentang_perubahan_hybrid_persen": [
+        96.75564784287741,
+        215.02980668310582
+      ]
+    },
+    "kapasitas_plus_20_persen": {
+      "jumlah_sel": 18,
+      "jumlah_sel_hybrid_terendah": 18,
+      "rerata_hybrid_semua_sel": 0.5010149408144353,
+      "rerata_persen_perbaikan_vs_terbaik_non_hybrid": 28.189515534652834,
+      "rentang_persen_perbaikan": [
+        8.281372075092461,
+        50.545161716556166
+      ],
+      "rerata_persen_perbaikan_vs_cr": 46.7382603313119,
+      "per_beban": {
+        "rendah": {
+          "rerata_hybrid": 0.22944587060622038,
+          "rerata_persen_perbaikan": 16.744467196475863
+        },
+        "menengah": {
+          "rerata_hybrid": 0.382725267066198,
+          "rerata_persen_perbaikan": 31.124377994275232
+        },
+        "tinggi": {
+          "rerata_hybrid": 0.8908736847708871,
+          "rerata_persen_perbaikan": 36.69970141320741
+        }
+      },
+      "skala_kapasitas": 1.2,
+      "kapasitas_total_horizon_jam": 491.52,
+      "perubahan_rerata_hybrid_vs_baseline_persen": -58.74534819679973,
+      "rentang_perubahan_hybrid_persen": [
+        -69.28902100971631,
+        -44.31448123523711
+      ]
+    },
+    "penalti_capped_24_jam": {
+      "jumlah_sel": 18,
+      "jumlah_sel_hybrid_terendah": 18,
+      "rerata_hybrid_semua_sel": 0.9990665590007145,
+      "rerata_persen_perbaikan_vs_terbaik_non_hybrid": 20.59924125873794,
+      "rentang_persen_perbaikan": [
+        5.557881496469263,
+        38.89132403398896
+      ],
+      "rerata_persen_perbaikan_vs_cr": 55.118930533041436,
+      "per_beban": {
+        "rendah": {
+          "rerata_hybrid": 0.44610069212632,
+          "rerata_persen_perbaikan": 23.016621917557814
+        },
+        "menengah": {
+          "rerata_hybrid": 0.8030521453911935,
+          "rerata_persen_perbaikan": 26.00989035041332
+        },
+        "tinggi": {
+          "rerata_hybrid": 1.7480468394846298,
+          "rerata_persen_perbaikan": 12.771211508242699
+        }
+      },
+      "rasio_rerata_capped_vs_uncapped_hybrid": 0.7487792550756075
+    }
+  },
+  "poin6_inferensi": {
+    "hybrid_vs_pembanding_pooled_18_sel": {
+      "EDF": {
+        "rerata_hybrid": 1.3342604675924605,
+        "rerata_pembanding": 3.327216359311403,
+        "rerata_selisih_hybrid_minus_pembanding": -1.9929558917189425,
+        "bootstrap_ci95_selisih": [
+          -2.178520903087731,
+          -1.8217951883643293
+        ],
+        "persen_perbaikan": 59.89859619863742,
+        "bootstrap_ci95_persen_perbaikan": [
+          58.6994923786228,
+          60.991535214931304
+        ],
+        "wilcoxon_statistik": 542837.0,
+        "wilcoxon_p": 0.0,
+        "n_pasangan": 9000,
+        "proporsi_workload_hybrid_lebih_baik": 0.7298888888888889,
+        "proporsi_workload_seri": 0.1902222222222222,
+        "jumlah_sel_signifikan_holm_0.05": 18,
+        "rentang_persen_perbaikan_per_sel": [
+          13.39973455894182,
+          70.21088373646323
+        ]
+      },
+      "Priority Scheduling": {
+        "rerata_hybrid": 1.3342604675924605,
+        "rerata_pembanding": 2.0233954560306895,
+        "rerata_selisih_hybrid_minus_pembanding": -0.6891349884382291,
+        "bootstrap_ci95_selisih": [
+          -0.7295465681734303,
+          -0.651301056668808
+        ],
+        "persen_perbaikan": 34.058344175098156,
+        "bootstrap_ci95_persen_perbaikan": [
+          33.26752906224631,
+          34.86023209775607
+        ],
+        "wilcoxon_statistik": 237894.0,
+        "wilcoxon_p": 0.0,
+        "n_pasangan": 9000,
+        "proporsi_workload_hybrid_lebih_baik": 0.887,
+        "proporsi_workload_seri": 0.09222222222222222,
+        "jumlah_sel_signifikan_holm_0.05": 18,
+        "rentang_persen_perbaikan_per_sel": [
+          7.676578941238856,
+          51.341834104989346
+        ]
+      },
+      "FCFS": {
+        "rerata_hybrid": 1.3342604675924605,
+        "rerata_pembanding": 4.07434099242024,
+        "rerata_selisih_hybrid_minus_pembanding": -2.7400805248277798,
+        "bootstrap_ci95_selisih": [
+          -2.9296867809817684,
+          -2.5600405776289885
+        ],
+        "persen_perbaikan": 67.25211586181248,
+        "bootstrap_ci95_persen_perbaikan": [
+          66.47904111531882,
+          67.97401266146419
+        ],
+        "wilcoxon_statistik": 24328.0,
+        "wilcoxon_p": 0.0,
+        "n_pasangan": 9000,
+        "proporsi_workload_hybrid_lebih_baik": 0.9475555555555556,
+        "proporsi_workload_seri": 0.043333333333333335,
+        "jumlah_sel_signifikan_holm_0.05": 18,
+        "rentang_persen_perbaikan_per_sel": [
+          42.181471698225344,
+          74.83945431209878
+        ]
+      },
+      "SPT": {
+        "rerata_hybrid": 1.3342604675924605,
+        "rerata_pembanding": 2.9947173605298985,
+        "rerata_selisih_hybrid_minus_pembanding": -1.660456892937438,
+        "bootstrap_ci95_selisih": [
+          -1.7625325588446934,
+          -1.5616896004955356
+        ],
+        "persen_perbaikan": 55.44619718782508,
+        "bootstrap_ci95_persen_perbaikan": [
+          54.358962782026744,
+          56.46959585123226
+        ],
+        "wilcoxon_statistik": 66330.5,
+        "wilcoxon_p": 0.0,
+        "n_pasangan": 9000,
+        "proporsi_workload_hybrid_lebih_baik": 0.9493333333333334,
+        "proporsi_workload_seri": 0.03855555555555556,
+        "jumlah_sel_signifikan_holm_0.05": 18,
+        "rentang_persen_perbaikan_per_sel": [
+          40.96938050645477,
+          60.98280217539058
+        ]
+      },
+      "WSPT": {
+        "rerata_hybrid": 1.3342604675924605,
+        "rerata_pembanding": 1.7549162925886257,
+        "rerata_selisih_hybrid_minus_pembanding": -0.42065582499616544,
+        "bootstrap_ci95_selisih": [
+          -0.4372557066952604,
+          -0.40392055686267875
+        ],
+        "persen_perbaikan": 23.970136169610022,
+        "bootstrap_ci95_persen_perbaikan": [
+          22.96190122277375,
+          25.059101124364584
+        ],
+        "wilcoxon_statistik": 986252.5,
+        "wilcoxon_p": 0.0,
+        "n_pasangan": 9000,
+        "proporsi_workload_hybrid_lebih_baik": 0.9066666666666666,
+        "proporsi_workload_seri": 0.052222222222222225,
+        "jumlah_sel_signifikan_holm_0.05": 18,
+        "rentang_persen_perbaikan_per_sel": [
+          13.758919220962436,
+          42.753112480712446
+        ]
+      },
+      "Least slack": {
+        "rerata_hybrid": 1.3342604675924605,
+        "rerata_pembanding": 3.7713591083474314,
+        "rerata_selisih_hybrid_minus_pembanding": -2.43709864075497,
+        "bootstrap_ci95_selisih": [
+          -2.646816051569523,
+          -2.242001335650842
+        ],
+        "persen_perbaikan": 64.621229926388,
+        "bootstrap_ci95_persen_perbaikan": [
+          63.62925906981941,
+          65.58130653207418
+        ],
+        "wilcoxon_statistik": 156978.5,
+        "wilcoxon_p": 0.0,
+        "n_pasangan": 9000,
+        "proporsi_workload_hybrid_lebih_baik": 0.8141111111111111,
+        "proporsi_workload_seri": 0.1497777777777778,
+        "jumlah_sel_signifikan_holm_0.05": 18,
+        "rentang_persen_perbaikan_per_sel": [
+          25.01461364549766,
+          73.05239496332
+        ]
+      }
+    },
+    "H2_interaksi_korelasi_priority_edf": {
+      "definisi": "D = weighted_tardiness Priority - EDF per workload; H2 memprediksi D menurun dari rho=-1 ke rho=+1",
+      "rerata_D_per_korelasi": {
+        "negatif": -1.2575368025501974,
+        "nol": -1.527392221420683,
+        "positif": -1.126533685871259
+      },
+      "kontras": {
+        "D_positif_minus_D_negatif": {
+          "rerata_kontras": 0.13100311667893852,
+          "bootstrap_ci95": [
+            0.06369530732038646,
+            0.19832381857973932
+          ],
+          "wilcoxon_statistik": 1391401.0,
+          "wilcoxon_p_dua_sisi": 2.967800375189968e-65,
+          "n_pasangan": 3000,
+          "proporsi_positif": 0.7026666666666667
+        },
+        "D_nol_minus_D_negatif": {
+          "rerata_kontras": -0.2698554188704855,
+          "bootstrap_ci95": [
+            -0.31499144712430893,
+            -0.225264084704138
+          ],
+          "wilcoxon_statistik": 1523465.0,
+          "wilcoxon_p_dua_sisi": 1.6215437043917465e-27,
+          "n_pasangan": 3000,
+          "proporsi_positif": 0.4726666666666667
+        },
+        "D_positif_minus_D_nol": {
+          "rerata_kontras": 0.400858535549424,
+          "bootstrap_ci95": [
+            0.34951505468524996,
+            0.4539840233475857
+          ],
+          "wilcoxon_statistik": 825542.0,
+          "wilcoxon_p_dua_sisi": 1.1236195960634873e-185,
+          "n_pasangan": 3000,
+          "proporsi_positif": 0.7673333333333333
+        }
+      },
+      "per_beban_kontras_positif_minus_negatif": {
+        "rendah": {
+          "rerata_kontras": 0.1343651584784783,
+          "bootstrap_ci95": [
+            0.09863128504251951,
+            0.17211140561874957
+          ],
+          "wilcoxon_statistik": 94465.0,
+          "wilcoxon_p_dua_sisi": 2.8819475398233784e-55,
+          "n_pasangan": 1000,
+          "proporsi_positif": 0.756
+        },
+        "menengah": {
+          "rerata_kontras": 0.25947639666589517,
+          "bootstrap_ci95": [
+            0.19136433445982937,
+            0.32918363480590074
+          ],
+          "wilcoxon_statistik": 114117.0,
+          "wilcoxon_p_dua_sisi": 3.224896469541911e-50,
+          "n_pasangan": 1000,
+          "proporsi_positif": 0.77
+        },
+        "tinggi": {
+          "rerata_kontras": -0.0008322051075579488,
+          "bootstrap_ci95": [
+            -0.14609796622937068,
+            0.1415015435410215
+          ],
+          "wilcoxon_statistik": 224839.0,
+          "wilcoxon_p_dua_sisi": 0.005409990506188884,
+          "n_pasangan": 1000,
+          "proporsi_positif": 0.582
+        }
+      },
+      "slope_D_per_satuan_rho_endpoint": 0.06550155833946926,
+      "rerata_D_per_beban_korelasi": {
+        "rendah": {
+          "negatif": -0.04863370813501362,
+          "nol": -0.04204521457486979,
+          "positif": 0.08573145034346469
+        },
+        "menengah": {
+          "negatif": -0.3688421586042226,
+          "nol": -0.4503122054132222,
+          "positif": -0.10936576193832749
+        },
+        "tinggi": {
+          "negatif": -3.3551345409113553,
+          "nol": -4.089819244273957,
+          "positif": -3.3559667460189138
+        }
+      }
+    },
+    "H3_sebaran_absolut_antar_kebijakan": {
+      "definisi": "sebaran absolut antar 7 kebijakan utama per workload",
+      "range": {
+        "rerata_per_beban": {
+          "rendah": 0.6309289545196192,
+          "menengah": 1.7975345912923446,
+          "tinggi": 7.398570526277903
+        },
+        "kontras": {
+          "menengah_minus_rendah": {
+            "rerata_kontras": 1.166605636772725,
+            "bootstrap_ci95": [
+              1.0554863895035942,
+              1.2811043884210827
+            ],
+            "wilcoxon_statistik": 54727.0,
+            "wilcoxon_p_dua_sisi": 0.0,
+            "n_pasangan": 3000,
+            "proporsi_positif": 0.9483333333333334
+          },
+          "rasio_menengah_per_rendah": 2.849028529148679,
+          "tinggi_minus_rendah": {
+            "rerata_kontras": 6.767641571758284,
+            "bootstrap_ci95": [
+              6.281094781916112,
+              7.269002110673
+            ],
+            "wilcoxon_statistik": 2.0,
+            "wilcoxon_p_dua_sisi": 0.0,
+            "n_pasangan": 3000,
+            "proporsi_positif": 0.9996666666666667
+          },
+          "rasio_tinggi_per_rendah": 11.726471694283036,
+          "tinggi_minus_menengah": {
+            "rerata_kontras": 5.601035934985559,
+            "bootstrap_ci95": [
+              5.164123106907501,
+              6.061699066978155
+            ],
+            "wilcoxon_statistik": 1222.0,
+            "wilcoxon_p_dua_sisi": 0.0,
+            "n_pasangan": 3000,
+            "proporsi_positif": 0.995
+          },
+          "rasio_tinggi_per_menengah": 4.115954464586227
+        }
+      },
+      "rerata_selisih_absolut_berpasangan": {
+        "rerata_per_beban": {
+          "rendah": 0.26404664559099306,
+          "menengah": 0.7736803734176457,
+          "tinggi": 3.475126816059218
+        },
+        "kontras": {
+          "menengah_minus_rendah": {
+            "rerata_kontras": 0.5096337278266527,
+            "bootstrap_ci95": [
+              0.45892862855249417,
+              0.5626105667003742
+            ],
+            "wilcoxon_statistik": 53182.0,
+            "wilcoxon_p_dua_sisi": 0.0,
+            "n_pasangan": 3000,
+            "proporsi_positif": 0.9513333333333334
+          },
+          "rasio_menengah_per_rendah": 2.9300897638217784,
+          "tinggi_minus_rendah": {
+            "rerata_kontras": 3.2110801704682252,
+            "bootstrap_ci95": [
+              2.95885459762723,
+              3.4751868010315814
+            ],
+            "wilcoxon_statistik": 2.0,
+            "wilcoxon_p_dua_sisi": 0.0,
+            "n_pasangan": 3000,
+            "proporsi_positif": 0.9996666666666667
+          },
+          "rasio_tinggi_per_rendah": 13.16103375705129,
+          "tinggi_minus_menengah": {
+            "rerata_kontras": 2.701446442641573,
+            "bootstrap_ci95": [
+              2.4747277718953993,
+              2.943076561423304
+            ],
+            "wilcoxon_statistik": 359.0,
+            "wilcoxon_p_dua_sisi": 0.0,
+            "n_pasangan": 3000,
+            "proporsi_positif": 0.996
+          },
+          "rasio_tinggi_per_menengah": 4.491682787180237
+        }
+      }
+    },
+    "H4_perbaikan_hybrid_u0_vs_u30": {
+      "definisi": "rerata persen perbaikan hybrid vs non-hybrid terbaik per sel (identitas pembanding per sel dibekukan dari rerata holdout)",
+      "pembanding_terbaik_per_sel": {
+        "rendah-negatif-u0": "Priority Scheduling",
+        "rendah-negatif-u30": "Priority Scheduling",
+        "rendah-nol-u0": "Priority Scheduling",
+        "rendah-nol-u30": "Priority Scheduling",
+        "rendah-positif-u0": "EDF",
+        "rendah-positif-u30": "EDF",
+        "menengah-negatif-u0": "Priority Scheduling",
+        "menengah-negatif-u30": "Priority Scheduling",
+        "menengah-nol-u0": "WSPT",
+        "menengah-nol-u30": "WSPT",
+        "menengah-positif-u0": "WSPT",
+        "menengah-positif-u30": "WSPT",
+        "tinggi-negatif-u0": "WSPT",
+        "tinggi-negatif-u30": "WSPT",
+        "tinggi-nol-u0": "WSPT",
+        "tinggi-nol-u30": "WSPT",
+        "tinggi-positif-u0": "WSPT",
+        "tinggi-positif-u30": "WSPT"
+      },
+      "rerata_persen_perbaikan_u0": 24.407798027453445,
+      "rerata_persen_perbaikan_u30": 23.891656842144148,
+      "selisih_u30_minus_u0_poin_persen": -0.5161411853092946,
+      "bootstrap_ci95_selisih_poin_persen": [
+        -0.9307373579126458,
+        -0.058100976036205114
+      ],
+      "bootstrap_p_dua_sisi_approx": 0.031,
+      "wilcoxon_9_sel_statistik": 13.0,
+      "wilcoxon_9_sel_p_dua_sisi": 0.30078125,
+      "selisih_per_sel_beban_korelasi_poin_persen": {
+        "rendah-negatif": -0.9666172168598637,
+        "rendah-nol": -1.9664359492179635,
+        "rendah-positif": -2.07276418221565,
+        "menengah-negatif": -1.3227779308076464,
+        "menengah-nol": 1.0131630950872967,
+        "menengah-positif": -0.9094358664784252,
+        "tinggi-negatif": 1.8681893037123718,
+        "tinggi-nol": 0.23001446793411517,
+        "tinggi-positif": -0.5186063889378865
+      },
+      "per_beban": {
+        "rendah": {
+          "u0": 23.186459977738775,
+          "u30": 21.51785419497428
+        },
+        "menengah": {
+          "u0": 28.70833043270346,
+          "u30": 28.3019801986372
+        },
+        "tinggi": {
+          "u0": 21.328603671918106,
+          "u30": 21.855136132820974
+        }
+      },
+      "hybrid_terendah_u30_jumlah_sel": 9
+    },
+    "catatan_dependensi": "sel berbagi seed (CRN); IK lintas-sel memakai cluster bootstrap per seed, Wilcoxon pooled memperlakukan pasangan sel-seed sebagai unit sehingga p-nya anti-konservatif dan hanya pendamping IK bootstrap"
+  }
+}

@@ -1,0 +1,163 @@
+sel,beban,korelasi,ketidakpastian,kebijakan,proporsi_bobot_terlambat_rerata,proporsi_bobot_terlambat_sd
+rendah-negatif-u0,rendah,negatif,0.0,EDF,0.17078120720346504,0.11397901402359768
+rendah-negatif-u0,rendah,negatif,0.0,Priority Scheduling,0.15713350708565252,0.1016871402998638
+rendah-negatif-u0,rendah,negatif,0.0,Hybrid slack-bobot,0.15411721000764603,0.10118556569242262
+rendah-negatif-u0,rendah,negatif,0.0,FCFS,0.21247534294745696,0.11947120996615114
+rendah-negatif-u0,rendah,negatif,0.0,SPT,0.17266991045245533,0.09913941057393401
+rendah-negatif-u0,rendah,negatif,0.0,WSPT,0.15416351545671786,0.09398296524822818
+rendah-negatif-u0,rendah,negatif,0.0,Least slack,0.1817147108640986,0.12116544963874369
+rendah-negatif-u0,rendah,negatif,0.0,Critical ratio,0.19510426167473327,0.12472262362596973
+rendah-negatif-u0,rendah,negatif,0.0,ATC oracle-k (tidak realistis),0.15230793423939046,0.09952866028859
+rendah-negatif-u30,rendah,negatif,0.3,EDF,0.17078120720346504,0.11397901402359768
+rendah-negatif-u30,rendah,negatif,0.3,Priority Scheduling,0.15713350708565252,0.1016871402998638
+rendah-negatif-u30,rendah,negatif,0.3,Hybrid slack-bobot,0.15438653649275558,0.10113400530895619
+rendah-negatif-u30,rendah,negatif,0.3,FCFS,0.21247534294745696,0.11947120996615114
+rendah-negatif-u30,rendah,negatif,0.3,SPT,0.17796788512550252,0.09908749124159655
+rendah-negatif-u30,rendah,negatif,0.3,WSPT,0.1560297045045766,0.09439543542183136
+rendah-negatif-u30,rendah,negatif,0.3,Least slack,0.18091930667532535,0.1195038377095761
+rendah-negatif-u30,rendah,negatif,0.3,Critical ratio,0.19626032058124943,0.12414886280918289
+rendah-negatif-u30,rendah,negatif,0.3,ATC oracle-k (tidak realistis),0.15438653649275558,0.10113400530895619
+rendah-nol-u0,rendah,nol,0.0,EDF,0.11066948683968442,0.10262138621658412
+rendah-nol-u0,rendah,nol,0.0,Priority Scheduling,0.08807590401486891,0.07064074441614494
+rendah-nol-u0,rendah,nol,0.0,Hybrid slack-bobot,0.08288343932929729,0.07230240709541257
+rendah-nol-u0,rendah,nol,0.0,FCFS,0.1251589713017404,0.09735518750549095
+rendah-nol-u0,rendah,nol,0.0,SPT,0.10026464659212997,0.07579245294717057
+rendah-nol-u0,rendah,nol,0.0,WSPT,0.08379206464238532,0.06508752718687535
+rendah-nol-u0,rendah,nol,0.0,Least slack,0.12090557876151203,0.10916012933084232
+rendah-nol-u0,rendah,nol,0.0,Critical ratio,0.13350783594776033,0.1120738515734321
+rendah-nol-u0,rendah,nol,0.0,ATC oracle-k (tidak realistis),0.08288343932929729,0.07230240709541257
+rendah-nol-u30,rendah,nol,0.3,EDF,0.11066948683968442,0.10262138621658412
+rendah-nol-u30,rendah,nol,0.3,Priority Scheduling,0.08807590401486891,0.07064074441614494
+rendah-nol-u30,rendah,nol,0.3,Hybrid slack-bobot,0.082580339114226,0.0724232405699945
+rendah-nol-u30,rendah,nol,0.3,FCFS,0.1251589713017404,0.09735518750549095
+rendah-nol-u30,rendah,nol,0.3,SPT,0.10315909523258864,0.0756157999208959
+rendah-nol-u30,rendah,nol,0.3,WSPT,0.08535527545478291,0.06690843157052183
+rendah-nol-u30,rendah,nol,0.3,Least slack,0.12093272315511311,0.10938499546911774
+rendah-nol-u30,rendah,nol,0.3,Critical ratio,0.1333567356220123,0.11197357118329954
+rendah-nol-u30,rendah,nol,0.3,ATC oracle-k (tidak realistis),0.082580339114226,0.0724232405699945
+rendah-positif-u0,rendah,positif,0.0,EDF,0.09233041917871201,0.08613867797672958
+rendah-positif-u0,rendah,positif,0.0,Priority Scheduling,0.07591656241884664,0.04525519444209425
+rendah-positif-u0,rendah,positif,0.0,Hybrid slack-bobot,0.06516300653168856,0.049188323958545235
+rendah-positif-u0,rendah,positif,0.0,FCFS,0.09121575978206169,0.06816250823261862
+rendah-positif-u0,rendah,positif,0.0,SPT,0.07124410587148244,0.04718091982211516
+rendah-positif-u0,rendah,positif,0.0,WSPT,0.07052099225044281,0.04126365260533741
+rendah-positif-u0,rendah,positif,0.0,Least slack,0.09825707768864243,0.08884337158176007
+rendah-positif-u0,rendah,positif,0.0,Critical ratio,0.1051906631442265,0.08939887017927821
+rendah-positif-u0,rendah,positif,0.0,ATC oracle-k (tidak realistis),0.06516300653168856,0.049188323958545235
+rendah-positif-u30,rendah,positif,0.3,EDF,0.09233041917871201,0.08613867797672958
+rendah-positif-u30,rendah,positif,0.3,Priority Scheduling,0.07591656241884664,0.04525519444209425
+rendah-positif-u30,rendah,positif,0.3,Hybrid slack-bobot,0.06412912872343506,0.048606668250315295
+rendah-positif-u30,rendah,positif,0.3,FCFS,0.09121575978206169,0.06816250823261862
+rendah-positif-u30,rendah,positif,0.3,SPT,0.07405843267061374,0.04773308814799757
+rendah-positif-u30,rendah,positif,0.3,WSPT,0.07153851380202748,0.04295604376642148
+rendah-positif-u30,rendah,positif,0.3,Least slack,0.09739395970856984,0.08839238231768695
+rendah-positif-u30,rendah,positif,0.3,Critical ratio,0.10525167552472602,0.08927323755347615
+rendah-positif-u30,rendah,positif,0.3,ATC oracle-k (tidak realistis),0.06412912872343506,0.048606668250315295
+menengah-negatif-u0,menengah,negatif,0.0,EDF,0.27427403340961953,0.14240460150249729
+menengah-negatif-u0,menengah,negatif,0.0,Priority Scheduling,0.2233190906011186,0.10334132425162484
+menengah-negatif-u0,menengah,negatif,0.0,Hybrid slack-bobot,0.2199117228832412,0.10668628698049375
+menengah-negatif-u0,menengah,negatif,0.0,FCFS,0.3517806071841077,0.13598674994547683
+menengah-negatif-u0,menengah,negatif,0.0,SPT,0.24700671062292037,0.09318087493663392
+menengah-negatif-u0,menengah,negatif,0.0,WSPT,0.20986430323941427,0.09286279945446752
+menengah-negatif-u0,menengah,negatif,0.0,Least slack,0.2957607626864957,0.1493944180135095
+menengah-negatif-u0,menengah,negatif,0.0,Critical ratio,0.3209500890153121,0.15023052208760843
+menengah-negatif-u0,menengah,negatif,0.0,ATC oracle-k (tidak realistis),0.21193228858077975,0.10173948031016616
+menengah-negatif-u30,menengah,negatif,0.3,EDF,0.27427403340961953,0.14240460150249729
+menengah-negatif-u30,menengah,negatif,0.3,Priority Scheduling,0.2233190906011186,0.10334132425162484
+menengah-negatif-u30,menengah,negatif,0.3,Hybrid slack-bobot,0.2179884697439219,0.10486372691718475
+menengah-negatif-u30,menengah,negatif,0.3,FCFS,0.3517806071841077,0.13598674994547683
+menengah-negatif-u30,menengah,negatif,0.3,SPT,0.2529329349193875,0.09392152861500952
+menengah-negatif-u30,menengah,negatif,0.3,WSPT,0.2112431336156601,0.09182601533370138
+menengah-negatif-u30,menengah,negatif,0.3,Least slack,0.2958441936224914,0.14911573799117933
+menengah-negatif-u30,menengah,negatif,0.3,Critical ratio,0.32576802729667625,0.14765045137200022
+menengah-negatif-u30,menengah,negatif,0.3,ATC oracle-k (tidak realistis),0.21164647102254652,0.09982241100722512
+menengah-nol-u0,menengah,nol,0.0,EDF,0.2255158356343205,0.14759624132979524
+menengah-nol-u0,menengah,nol,0.0,Priority Scheduling,0.14218372868516133,0.07694822324642106
+menengah-nol-u0,menengah,nol,0.0,Hybrid slack-bobot,0.13845488089779867,0.0866118130693245
+menengah-nol-u0,menengah,nol,0.0,FCFS,0.24401793424217919,0.13178188121785847
+menengah-nol-u0,menengah,nol,0.0,SPT,0.1615155932746038,0.07505625124021173
+menengah-nol-u0,menengah,nol,0.0,WSPT,0.12946499528746924,0.06728187648330472
+menengah-nol-u0,menengah,nol,0.0,Least slack,0.24674949060581577,0.15261574332963063
+menengah-nol-u0,menengah,nol,0.0,Critical ratio,0.2694878295778956,0.1524038295270416
+menengah-nol-u0,menengah,nol,0.0,ATC oracle-k (tidak realistis),0.1267244678903416,0.07934697999149799
+menengah-nol-u30,menengah,nol,0.3,EDF,0.2255158356343205,0.14759624132979524
+menengah-nol-u30,menengah,nol,0.3,Priority Scheduling,0.14218372868516133,0.07694822324642106
+menengah-nol-u30,menengah,nol,0.3,Hybrid slack-bobot,0.13707017213823713,0.08429338577728199
+menengah-nol-u30,menengah,nol,0.3,FCFS,0.24401793424217919,0.13178188121785847
+menengah-nol-u30,menengah,nol,0.3,SPT,0.16647412934220873,0.07719099519980593
+menengah-nol-u30,menengah,nol,0.3,WSPT,0.13199509497114545,0.06722679335637365
+menengah-nol-u30,menengah,nol,0.3,Least slack,0.24612274834895634,0.15247489016076296
+menengah-nol-u30,menengah,nol,0.3,Critical ratio,0.27079624103648064,0.15020395985533824
+menengah-nol-u30,menengah,nol,0.3,ATC oracle-k (tidak realistis),0.13707017213823713,0.08429338577728199
+menengah-positif-u0,menengah,positif,0.0,EDF,0.19179511427208087,0.13853557535178848
+menengah-positif-u0,menengah,positif,0.0,Priority Scheduling,0.12120650584999396,0.051651435121123634
+menengah-positif-u0,menengah,positif,0.0,Hybrid slack-bobot,0.10554447088760656,0.06659767862665451
+menengah-positif-u0,menengah,positif,0.0,FCFS,0.17607123584534667,0.10233704727205305
+menengah-positif-u0,menengah,positif,0.0,SPT,0.1200130658922999,0.058512765953143066
+menengah-positif-u0,menengah,positif,0.0,WSPT,0.10649909201797493,0.044120282394023685
+menengah-positif-u0,menengah,positif,0.0,Least slack,0.2072299911064269,0.14189671059766848
+menengah-positif-u0,menengah,positif,0.0,Critical ratio,0.22382282732512476,0.14296895362964532
+menengah-positif-u0,menengah,positif,0.0,ATC oracle-k (tidak realistis),0.10554447088760656,0.06659767862665451
+menengah-positif-u30,menengah,positif,0.3,EDF,0.19179511427208087,0.13853557535178848
+menengah-positif-u30,menengah,positif,0.3,Priority Scheduling,0.12120650584999396,0.051651435121123634
+menengah-positif-u30,menengah,positif,0.3,Hybrid slack-bobot,0.10357007596997725,0.06362713261271573
+menengah-positif-u30,menengah,positif,0.3,FCFS,0.17607123584534667,0.10233704727205305
+menengah-positif-u30,menengah,positif,0.3,SPT,0.12401175335979732,0.05957074099887204
+menengah-positif-u30,menengah,positif,0.3,WSPT,0.10919378710322745,0.046376780136830525
+menengah-positif-u30,menengah,positif,0.3,Least slack,0.2061461496554393,0.14149148374252543
+menengah-positif-u30,menengah,positif,0.3,Critical ratio,0.2225679355897916,0.14153703532065817
+menengah-positif-u30,menengah,positif,0.3,ATC oracle-k (tidak realistis),0.10357007596997725,0.06362713261271573
+tinggi-negatif-u0,tinggi,negatif,0.0,EDF,0.5266507372813771,0.19571956231777768
+tinggi-negatif-u0,tinggi,negatif,0.0,Priority Scheduling,0.3274124900761724,0.11056776838854114
+tinggi-negatif-u0,tinggi,negatif,0.0,Hybrid slack-bobot,0.32874667481453584,0.1115778855342269
+tinggi-negatif-u0,tinggi,negatif,0.0,FCFS,0.6111325347528018,0.14987283064622223
+tinggi-negatif-u0,tinggi,negatif,0.0,SPT,0.338834009257586,0.08635236113899765
+tinggi-negatif-u0,tinggi,negatif,0.0,WSPT,0.2773407794766628,0.08657201840250581
+tinggi-negatif-u0,tinggi,negatif,0.0,Least slack,0.5585605895400734,0.19329052760925558
+tinggi-negatif-u0,tinggi,negatif,0.0,Critical ratio,0.5923399444867846,0.18239406537436167
+tinggi-negatif-u0,tinggi,negatif,0.0,ATC oracle-k (tidak realistis),0.30830259015607975,0.10620234770199276
+tinggi-negatif-u30,tinggi,negatif,0.3,EDF,0.5266507372813771,0.19571956231777768
+tinggi-negatif-u30,tinggi,negatif,0.3,Priority Scheduling,0.3274124900761724,0.11056776838854114
+tinggi-negatif-u30,tinggi,negatif,0.3,Hybrid slack-bobot,0.323749157966951,0.10912909870012816
+tinggi-negatif-u30,tinggi,negatif,0.3,FCFS,0.6111325347528018,0.14987283064622223
+tinggi-negatif-u30,tinggi,negatif,0.3,SPT,0.34722986383330534,0.08960303871198273
+tinggi-negatif-u30,tinggi,negatif,0.3,WSPT,0.28333931923653694,0.08651173167173334
+tinggi-negatif-u30,tinggi,negatif,0.3,Least slack,0.5560860987645769,0.19096953811071285
+tinggi-negatif-u30,tinggi,negatif,0.3,Critical ratio,0.5948166000573505,0.17914735705691381
+tinggi-negatif-u30,tinggi,negatif,0.3,ATC oracle-k (tidak realistis),0.28961460178221204,0.0989437411882502
+tinggi-nol-u0,tinggi,nol,0.0,EDF,0.5245654743781302,0.20804551559514733
+tinggi-nol-u0,tinggi,nol,0.0,Priority Scheduling,0.223637923257049,0.07686201322413262
+tinggi-nol-u0,tinggi,nol,0.0,Hybrid slack-bobot,0.23758512672718893,0.09368161199900701
+tinggi-nol-u0,tinggi,nol,0.0,FCFS,0.5217831207375039,0.1801777928585707
+tinggi-nol-u0,tinggi,nol,0.0,SPT,0.24707942363467264,0.07587961361715084
+tinggi-nol-u0,tinggi,nol,0.0,WSPT,0.18737431923101647,0.06276086005291029
+tinggi-nol-u0,tinggi,nol,0.0,Least slack,0.5542017910982474,0.20312005372243255
+tinggi-nol-u0,tinggi,nol,0.0,Critical ratio,0.5822098083219656,0.19339799743729427
+tinggi-nol-u0,tinggi,nol,0.0,ATC oracle-k (tidak realistis),0.205820643058135,0.08075171583782301
+tinggi-nol-u30,tinggi,nol,0.3,EDF,0.5245654743781302,0.20804551559514733
+tinggi-nol-u30,tinggi,nol,0.3,Priority Scheduling,0.223637923257049,0.07686201322413262
+tinggi-nol-u30,tinggi,nol,0.3,Hybrid slack-bobot,0.23460416933852346,0.09358241894382262
+tinggi-nol-u30,tinggi,nol,0.3,FCFS,0.5217831207375039,0.1801777928585707
+tinggi-nol-u30,tinggi,nol,0.3,SPT,0.25934500692477686,0.07884085723578921
+tinggi-nol-u30,tinggi,nol,0.3,WSPT,0.19147365067029581,0.06520530547045898
+tinggi-nol-u30,tinggi,nol,0.3,Least slack,0.5534161724920318,0.2021545546821914
+tinggi-nol-u30,tinggi,nol,0.3,Critical ratio,0.5807408145697637,0.19310582896884154
+tinggi-nol-u30,tinggi,nol,0.3,ATC oracle-k (tidak realistis),0.2063708769427392,0.08099838041826005
+tinggi-positif-u0,tinggi,positif,0.0,EDF,0.4935440178716444,0.21558629314089078
+tinggi-positif-u0,tinggi,positif,0.0,Priority Scheduling,0.18519429054983852,0.053071701426858554
+tinggi-positif-u0,tinggi,positif,0.0,Hybrid slack-bobot,0.19572276753311463,0.0801638689895998
+tinggi-positif-u0,tinggi,positif,0.0,FCFS,0.4053352426824308,0.16866962173654865
+tinggi-positif-u0,tinggi,positif,0.0,SPT,0.1918036450943098,0.05919667630665342
+tinggi-positif-u0,tinggi,positif,0.0,WSPT,0.15415066401393313,0.04195845519148059
+tinggi-positif-u0,tinggi,positif,0.0,Least slack,0.5154872666328825,0.21387672391022233
+tinggi-positif-u0,tinggi,positif,0.0,Critical ratio,0.5364992658519262,0.20601788550668845
+tinggi-positif-u0,tinggi,positif,0.0,ATC oracle-k (tidak realistis),0.16247478916895294,0.0650128835521517
+tinggi-positif-u30,tinggi,positif,0.3,EDF,0.4935440178716444,0.21558629314089078
+tinggi-positif-u30,tinggi,positif,0.3,Priority Scheduling,0.18519429054983852,0.053071701426858554
+tinggi-positif-u30,tinggi,positif,0.3,Hybrid slack-bobot,0.19254221426399815,0.079329549667085
+tinggi-positif-u30,tinggi,positif,0.3,FCFS,0.4053352426824308,0.16866962173654865
+tinggi-positif-u30,tinggi,positif,0.3,SPT,0.20132284121430552,0.06082391734323003
+tinggi-positif-u30,tinggi,positif,0.3,WSPT,0.1582509860818347,0.04312539411173965
+tinggi-positif-u30,tinggi,positif,0.3,Least slack,0.5136247834086224,0.21302770872137536
+tinggi-positif-u30,tinggi,positif,0.3,Critical ratio,0.5348562539309182,0.2058976718561542
+tinggi-positif-u30,tinggi,positif,0.3,ATC oracle-k (tidak realistis),0.19254221426399815,0.079329549667085
